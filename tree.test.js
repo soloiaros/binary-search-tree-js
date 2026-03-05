@@ -45,4 +45,20 @@ describe('Test the Binary Tree methods', () => {
     expect(test.includes(-100)).toBeFalsy();
   });
 
+  it('Inserts a value', () => {
+    const test = new Tree([1, 3, 2, 5, 9999]);
+    test.insert(-100);
+    expect(test.includes(-100)).toBeTruthy();
+  });
+
+  it('Inserts a value at the correct position', () => {
+    const test = new Tree([1, 5, 2]);
+    test.insert(-100);
+    test.insert(100);
+    test.insert(3);
+    expect(test.root.left.left.data).toBe(-100);
+    expect(test.root.right.left.data).toBe(3);
+    expect(test.root.right.right.data).toBe(100);
+  });
+
 })
