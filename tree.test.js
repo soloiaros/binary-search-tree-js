@@ -61,4 +61,26 @@ describe('Test the Binary Tree methods', () => {
     expect(test.root.right.right.data).toBe(100);
   });
 
+  it('Remove a leaf node', () => {
+    const test = new Tree([1, 3, 2, 5, 9999]);
+    test.deleteItem(1);
+    expect(test.includes(1)).toBeFalsy();
+  });
+
+  it('Remove a single-child node', () => {
+    const test = new Tree([1, 3, 2, 5, 9999]);
+    test.deleteItem(2);
+    expect(test.includes(2)).toBeFalsy();
+    expect(test.root.left.data).toBe(1);
+  });
+
+  it('Remove a double-child node', () => {
+    const test = new Tree([1, 2, 3, 4, 8, 9, 15]);
+    test.deleteItem(2);
+    expect(test.includes(2)).toBeFalsy();
+    expect(test.root.left.data).toBe(2);
+    expect(test.root.left.left.data).toBe(1);
+    expect(test.root.left.right.data).toBeFalsy();
+  });
+
 })
