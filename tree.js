@@ -37,7 +37,17 @@ export default class Tree {
     this.#prettyPrint(this.root);
   }
 
-}
+  #findNode (node, value) {
+    if (node === null) return null;
+    if (node.data === value) return node;
+    if (value > node.data) {
+      return this.#findNode(node.right, value);
+    }
+    return this.#findNode(node.left, value);
+  }
 
-const test = new Tree([1, 3, 2, 6, 7, 9, 24, 85, 5, 34]);
-test.visualRepresentation()
+  includes (value) {
+    return Boolean(this.#findNode(this.root, value));
+  }
+
+}
