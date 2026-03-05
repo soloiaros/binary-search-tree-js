@@ -37,6 +37,10 @@ export default class Tree {
     this.#prettyPrint(this.root);
   }
 
+  includes (value) {
+    return Boolean(this.#findNode(this.root, value));
+  }
+
   #findNode (node, value) {
     if (node === null) return null;
     if (node.data === value) return node;
@@ -46,8 +50,15 @@ export default class Tree {
     return this.#findNode(node.left, value);
   }
 
-  includes (value) {
-    return Boolean(this.#findNode(this.root, value));
+  insert (value) {
+    const parent = this.#findInsertionNode(this.root, value);
+    if (value > parent.data) parent.right = new Node(value, null, null);
+    else if (value < parent.data) parent.left = new Node(value, null, null);
+  }
+
+  #findInsertionNode (node, newNodeValue) {
+    if ((newNodeValue <= node.data && node.left === null) || (newNodeValue > node.data && node.right === null)) return node;
+    return newNodeValue <= node.data ? this.#findInsertionNode(node.left, newNodeValue) : this.#findInsertionNode(node.right, newNodeValue);
   }
 
 }
