@@ -1,4 +1,5 @@
 import { mergeSort } from './sort.js';
+import { Queue } from './linear.js';
 
 class Node {
   constructor (data, left, right) {
@@ -105,6 +106,17 @@ export default class Tree {
   #findInorderSuccessor (node) {
     if (node.left === null) return node;
     else return this.#findInorderSuccessor(node.left);
+  }
+
+  levelOrderForEach (callback, queue = new Queue(this.root)) {
+    const node = queue.dequeue();
+    
+    if (!node) return;
+
+    callback(node);
+    if (node.left !== null) queue.enqueue(node.left);
+    if (node.right !== null) queue.enqueue(node.right);
+    this.levelOrderForEach(callback, queue);
   }
 
 }
