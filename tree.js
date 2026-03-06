@@ -62,6 +62,8 @@ export default class Tree {
   }
 
   deleteItem (value) {
+    if (!this.includes(value)) return;
+
     let parentNode, targetNode;
     if (this.root.data === value) {
       parentNode = new Node(null, this.root, null);
@@ -86,8 +88,6 @@ export default class Tree {
     else {
       const successor = this.#findInorderSuccessor(targetNode.right);
       const successorParent = this.#findParentNode(this.root, successor.data);
-      console.log(successor)
-      console.log(successorParent)
       successorParent.left.data === successor.data ? successorParent.left = null : successorParent.right = null;
       targetNode.data = successor.data;
     }
