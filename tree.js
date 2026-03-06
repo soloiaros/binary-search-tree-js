@@ -61,4 +61,50 @@ export default class Tree {
     return newNodeValue <= node.data ? this.#findInsertionNode(node.left, newNodeValue) : this.#findInsertionNode(node.right, newNodeValue);
   }
 
+  deleteItem (value) {
+    let parentNode, targetNode;
+    if (this.root.data === value) {
+      parentNode = new Node(null, this.root, null);
+      targetNode = this.root;
+    } else {
+      parentNode = this.#findParentNode(this.root, value);
+      targetNode = this.#findNode(this.root, value);
+    }
+
+    // Case where the target has no children (just deleting it)
+    if (targetNode.left === null && targetNode.right === null) {
+      parentNode.left.data === value ? parentNode.left = null : parentNode.right = null;
+    }
+    // Cases where it has only one child (connect the parent to the child)
+    else if (targetNode.left === null && targetNode.right !== null) {
+      parentNode.left.data === value ? parentNode.left = targetNode.right : parentNode.right = targetNode.right;
+    }
+    else if (targetNode.right === null && targetNode.left !== null) {
+      parentNode.left.data === value ? parentNode.left = targetNode.left : parentNode.right = targetNode.left;
+    }
+    // Case where the node has both children (find successor or predecessor and "move" it to the target's place)
+    else {
+      const successor = this.#findInorderSuccessor(targetNode.right);
+      const successorParent = this.#findParentNode(this.root, successor.data);
+      console.log(successor)
+      console.log(successorParent)
+      successorParent.left.data === successor.data ? successorParent.left = null : successorParent.right = null;
+      targetNode.data = successor.data;
+    }
+  }
+
+  #findParentNode (node, targetValue) {
+    if (node.right === null && node.left === null) return null;
+    if (node.left.data === targetValue || node.right.data === targetValue) return node;
+    if (targetValue > node.data) {
+      return this.#findParentNode(node.right, targetValue);
+    }
+    return this.#findParentNode(node.left, targetValue);
+  }
+
+  #findInorderSuccessor (node) {
+    if (node.left === null) return node;
+    else return this.#findInorderSuccessor(node.left);
+  }
+
 }
