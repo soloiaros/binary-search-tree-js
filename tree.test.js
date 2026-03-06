@@ -83,4 +83,28 @@ describe('Test the Binary Tree methods', () => {
     expect(test.root.left.right).toBeFalsy();
   });
 
+  it('Remove a double-child node that is the root', () => {
+    const test = new Tree([1, 2, 3, 4, 8, 9, 15]);
+    test.deleteItem(4);
+    expect(test.includes(4)).toBeFalsy();
+    expect(test.root.data).toBe(8);
+  });
+
+  it('Do nothing when removing a non-existent node', () => {
+    const test = new Tree([1, 2, 3, 4, 8, 9, 15]);
+    expect(() => {test.deleteItem(-100)}).not.toThrow();
+  });
+
+  it('Do nothing when inserting an existing node', () => {
+    const test = new Tree([1, 2, 3]);
+    test.insert(3);
+    expect(test.root.data).toBe(2);
+    expect(test.root.left.data).toBe(1);
+    expect(test.root.right.data).toBe(3);
+    expect(test.root.right.left).toBeFalsy();
+    expect(test.root.right.right).toBeFalsy();
+    expect(test.root.right.left).toBeFalsy();
+    expect(test.root.right.right).toBeFalsy();
+  });
+
 })
