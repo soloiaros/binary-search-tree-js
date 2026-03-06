@@ -1,6 +1,6 @@
-import { Queue } from "../linear.js";
+import { Queue, Stack } from "../linear.js";
 
-describe('Test custom linear data types', () => {
+describe('Test custom queue data type', () => {
 
   it('Queue is defined', () => {
     expect(() => {let q = new Queue()}).not.toThrow();
@@ -14,4 +14,28 @@ describe('Test custom linear data types', () => {
     expect(q.items.length).toBe(3);
   });
 
-})
+  it('Adds to the end', () => {
+    const q = new Queue();
+    q.enqueue('A');
+    q.enqueue('B');
+    q.enqueue('C');
+    expect(q.items.at(-1)).toBe('C');
+  });
+
+  it('Pops from the start', () => {
+    const q = new Queue();
+    q.enqueue('A');
+    q.enqueue('B');
+    q.enqueue('C');
+    expect(q.dequeue()).toBe('A');
+  });
+
+  it('Accepts initial input', () => {
+    const q = new Queue(9, 8, 4);
+    q.enqueue('A');
+    q.enqueue('B');
+    q.enqueue('C');
+    expect(q.items.length).toBe(6);
+  });
+
+});
