@@ -107,7 +107,7 @@ describe('Test the Binary Tree methods', () => {
     expect(test.root.right.right).toBeFalsy();
   });
 
-  it('Breath-First for each (levelOrderForEach)', () => {
+  it('Breath-First for each (levelOrderForEach) WORKS', () => {
     const test = new Tree([1, 2, 3, 4, 5, 6, 7]);
     const callback = (node) => { node.data += 13 };
     test.levelOrderForEach(callback);
@@ -117,9 +117,71 @@ describe('Test the Binary Tree methods', () => {
     expect(test.root.right.data).toBe(19);
   });
 
+  it('Breath-First for each (levelOrderForEach) WORKS IN CORRECT ORDER', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    const callOrder = [];
+    const callback = (node) => { callOrder.push(node.data) };
+    test.levelOrderForEach(callback);
+    expect(callOrder).toStrictEqual([4, 2, 6, 1, 3, 5, 7]);
+  });
+
   it('Throws if no callback is provided', () => {
     const test = new Tree([1, 2, 3]);
     expect(() => {test.levelOrderForEach()}).toThrow();
+  });
+
+  it('inOrderForEach WORKS', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    const callback = (node) => { node.data += 13 };
+    test.inOrderForEach(callback);
+    expect(test.root.data).toBe(17);
+    expect(test.root.left.data).toBe(15);
+    expect(test.root.left.right.data).toBe(16);
+    expect(test.root.right.data).toBe(19);
+  });
+
+  it('inOrderForEach WORKS IN CORRECT ORDER', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    const callOrder = [];
+    const callback = (node) => { callOrder.push(node.data) };
+    test.inOrderForEach(callback);
+    expect(callOrder).toStrictEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  it('preOrderForEach WORKS', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    const callback = (node) => { node.data += 13 };
+    test.preOrderForEach(callback);
+    expect(test.root.data).toBe(17);
+    expect(test.root.left.data).toBe(15);
+    expect(test.root.left.right.data).toBe(16);
+    expect(test.root.right.data).toBe(19);
+  });
+
+  it('preOrderForEach WORKS IN CORRECT ORDER', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    const callOrder = [];
+    const callback = (node) => { callOrder.push(node.data) };
+    test.preOrderForEach(callback);
+    expect(callOrder).toStrictEqual([4, 2, 1, 3, 6, 5, 7]);
+  });
+
+  it('postOrderForEach WORKS', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    const callback = (node) => { node.data += 13 };
+    test.postOrderForEach(callback);
+    expect(test.root.data).toBe(17);
+    expect(test.root.left.data).toBe(15);
+    expect(test.root.left.right.data).toBe(16);
+    expect(test.root.right.data).toBe(19);
+  });
+
+  it('postOrderForEach WORKS IN CORRECT ORDER', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    const callOrder = [];
+    const callback = (node) => { callOrder.push(node.data) };
+    test.postOrderForEach(callback);
+    expect(callOrder).toStrictEqual([1, 3, 2, 5, 7, 6, 4]);
   });
 
 })
