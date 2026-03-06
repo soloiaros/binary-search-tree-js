@@ -110,13 +110,37 @@ export default class Tree {
 
   levelOrderForEach (callback, queue = new Queue(this.root)) {
     const node = queue.dequeue();
-    
+
     if (!node) return;
 
     callback(node);
     if (node.left !== null) queue.enqueue(node.left);
     if (node.right !== null) queue.enqueue(node.right);
     this.levelOrderForEach(callback, queue);
+  }
+
+  inOrderForEach (callback, node = this.root) {
+    if (!node) return;
+
+    this.inOrderForEach(callback, node.left);
+    callback(node);
+    this.inOrderForEach(callback, node.right);
+  }
+
+  preOrderForEach (callback, node = this.root) {
+    if (!node) return;
+
+    callback(node);
+    this.preOrderForEach(callback, node.left);
+    this.preOrderForEach(callback, node.right);
+  }
+
+  postOrderForEach (callback, node = this.root) {
+    if (!node) return;
+
+    this.postOrderForEach(callback, node.left);
+    this.postOrderForEach(callback, node.right);
+    callback(node);
   }
 
 }
