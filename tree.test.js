@@ -78,9 +78,9 @@ describe('Test the Binary Tree methods', () => {
     const test = new Tree([1, 2, 3, 4, 8, 9, 15]);
     test.deleteItem(2);
     expect(test.includes(2)).toBeFalsy();
-    expect(test.root.left.data).toBe(2);
+    expect(test.root.left.data).toBe(3);
     expect(test.root.left.left.data).toBe(1);
-    expect(test.root.left.right.data).toBeFalsy();
+    expect(test.root.left.right).toBeFalsy();
   });
 
 })
