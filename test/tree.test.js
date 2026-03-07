@@ -1,4 +1,4 @@
-import Tree from "../tree.js";
+import Tree, { Node } from "../tree.js";
 
 
 describe('Test the Binary Tree methods', () => {
@@ -201,7 +201,6 @@ describe('Test the Binary Tree methods', () => {
 
   it('Depth method returns correct depth for nodes', () => {
     const test = new Tree([1, 2, 3, 4, 5, 6, 7, 8]);
-    console.log(test.visualRepresentation())
     expect(test.depth(6)).toBe(2);
     expect(test.depth(8)).toBe(2);
     expect(test.depth(3)).toBe(1);
@@ -215,6 +214,21 @@ describe('Test the Binary Tree methods', () => {
   it('Depth of an unexisting node returns undefined', () => {
     const test = new Tree([1, 2, 3]);
     expect(test.depth(999)).toBeUndefined();
+  });
+
+  it('isBalanced returns TRUE on balanced trees', () => {
+    const test = new Tree([1, 2, 3]);
+    const test2 = new Tree([1, 2, 3, 5, 6, 7]);
+    expect(test.isBalanced()).toBeTruthy();
+    expect(test2.isBalanced()).toBeTruthy();
+  });
+
+  it('isBalanced returns FALSE on unbalanced trees', () => {
+    const test = new Tree([1, 2, 3]);
+    test.findNode(1).left = new Node(-5, null, null);
+    test.findNode(-5).left = new Node(-10, null, null);
+    test.findNode(-10).left = new Node(-15, null, null);
+    expect(test.isBalanced()).toBeFalsy();
   });
 
 })
