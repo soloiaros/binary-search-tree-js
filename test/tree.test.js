@@ -192,6 +192,29 @@ describe('Test the Binary Tree methods', () => {
     expect(test.height(7)).toBe(1);
     expect(test.height(2)).toBe(1);
     expect(test.height(1)).toBe(0);
-  })
+  });
+
+  it('Height of an unexisting node returns undefined', () => {
+    const test = new Tree([1, 2, 3]);
+    expect(test.height(999)).toBeUndefined();
+  });
+
+  it('Depth method returns correct depth for nodes', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7, 8]);
+    console.log(test.visualRepresentation())
+    expect(test.depth(6)).toBe(2);
+    expect(test.depth(8)).toBe(2);
+    expect(test.depth(3)).toBe(1);
+    expect(test.depth(5)).toBe(0);
+    expect(test.depth(7)).toBe(1);
+    expect(test.depth(4)).toBe(2);
+    expect(test.depth(2)).toBe(2);
+    expect(test.depth(1)).toBe(3);
+  });
+
+  it('Depth of an unexisting node returns undefined', () => {
+    const test = new Tree([1, 2, 3]);
+    expect(test.depth(999)).toBeUndefined();
+  });
 
 })
