@@ -143,4 +143,13 @@ export default class Tree {
     callback(node);
   }
 
+  height (value, node = this.#findNode(this.root, value)) {
+  
+    if (node === null) return -1;
+
+    const leftHeight = this.height(value, node.left);
+    const rightHeight = this.height(value, node.right);
+    return leftHeight > rightHeight ? leftHeight + 1 : rightHeight + 1;
+  }
+
 }

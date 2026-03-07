@@ -184,4 +184,14 @@ describe('Test the Binary Tree methods', () => {
     expect(callOrder).toStrictEqual([1, 3, 2, 5, 7, 6, 4]);
   });
 
+  it('Height method returns correct height for nodes', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(test.height(6)).toBe(0);
+    expect(test.height(3)).toBe(2);
+    expect(test.height(5)).toBe(3);
+    expect(test.height(7)).toBe(1);
+    expect(test.height(2)).toBe(1);
+    expect(test.height(1)).toBe(0);
+  })
+
 })
