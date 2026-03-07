@@ -231,4 +231,29 @@ describe('Test the Binary Tree methods', () => {
     expect(test.isBalanced()).toBeFalsy();
   });
 
+  it('Rebalance works for unbalanced trees', () => {
+    const test = new Tree([1, 2, 3]);
+    test.findNode(1).left = new Node(-5, null, null);
+    test.findNode(-5).left = new Node(-10, null, null);
+    test.findNode(-10).left = new Node(-15, null, null);
+    expect(test.isBalanced()).toBeFalsy();
+    test.rebalance();
+    expect(test.isBalanced()).toBeTruthy();
+  });
+
+  it('Rebalance does not alter already balanced trees', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(test.isBalanced()).toBeTruthy();
+    test.rebalance();
+    expect(test.isBalanced()).toBeTruthy();
+  });
+
+  it('extractNodes works as expected', () => {
+    const test = new Tree([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    const allValues = test.extractNodes();
+    expect(Array.isArray(allValues)).toBeTruthy();
+    expect(allValues).toHaveLength(9);
+    expect(allValues).toEqual(expect.arrayContaining([1, 2, 3, 4, 5, 6, 7, 8, 9]));
+  })
+
 })
