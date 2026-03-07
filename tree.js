@@ -144,7 +144,7 @@ export default class Tree {
   }
 
   height (value, node = this.#findNode(this.root, value)) {
-  
+    if (!this.includes(value)) return undefined;
     if (node === null) return -1;
 
     const leftHeight = this.height(value, node.left);
@@ -152,4 +152,18 @@ export default class Tree {
     return leftHeight > rightHeight ? leftHeight + 1 : rightHeight + 1;
   }
 
+  depth (value, node = this.root) {
+    if (!this.includes(value)) return undefined;
+    if (node === null) return undefined;
+    if (node.data === value) return 0;
+
+    const leftSubtree = this.depth(value, node.left);
+    const rightSubtree = this.depth(value, node.right);
+    if (leftSubtree === undefined && rightSubtree === undefined) return undefined;
+    return leftSubtree === undefined ? rightSubtree + 1 : leftSubtree + 1;
+  }
+
 }
+
+const test = new Tree([1, 2, 3, 4, 5, 6, 7, 8]);
+console.log(test.depth(7))
