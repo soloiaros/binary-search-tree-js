@@ -176,4 +176,19 @@ export default class Tree {
     return leftSubtreeSum + rightSubtreeSum;
   }
 
+  rebalance () {
+    const sortedValues = mergeSort(this.extractNodes());
+    this.root = this.#buildTree(sortedValues);
+  }
+
+  // Use in-order traversal to extract all nodes
+  extractNodes (node = this.root, allNodes = []) {
+    if (!node) return;
+
+    this.extractNodes(node.left, allNodes);
+    allNodes.push(node.data);
+    this.extractNodes(node.right, allNodes);
+    return allNodes
+  }
+
 }
